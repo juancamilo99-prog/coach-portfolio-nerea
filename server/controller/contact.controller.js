@@ -1,3 +1,5 @@
+import { sendContactEmail } from "../api/emailService.js";
+
 
 export const sendContactMessage = async(req, res) => {
 
@@ -26,6 +28,13 @@ export const sendContactMessage = async(req, res) => {
     if(consent !== true ){
         return res.status(400).json({ error: "El consentimiento se debe aceptar."})
     }
+
+    const errorEnvio = await sendContactEmail(name, emailClean, message);
+    if (errorEnvio) {
+        return res
+          .status(500)
+          .json({ error: "Error al obtener el envio del email." });
+      }
 
     return res.status(200).json({ message: "El mensaje se ha enviado exitosamente!"})
     }catch(error){

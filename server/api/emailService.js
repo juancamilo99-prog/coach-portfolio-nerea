@@ -3,6 +3,7 @@ import { Resend } from "resend";
 const resendKey = process.env.RESEND_KEY;
 const backendUrl = process.env.BACKEND_URL;
 const resend = new Resend(resendKey);
+const contactEmail = process.env.CONTACT_EMAIL;
 
 
 export const sendConfirmationEmail = async (email, token) => {
@@ -17,7 +18,7 @@ export const sendConfirmationEmail = async (email, token) => {
     });
 
     return errorConfirmationEmail;
-}
+};
 
 export const sendNewsletterEmails = async (subscribers, subject, html) => {
     const emails = subscribers.map((subscriber) => {
@@ -42,4 +43,31 @@ export const sendNewsletterEmails = async (subscribers, subject, html) => {
     const { data: dataSendNewsletter, error: errorDataSendNewsletter } = await resend.batch.send(emails);
 
     return errorDataSendNewsletter;
-}
+};
+
+// Convierte los caracteres especiales de HTML en texto inofensivo
+const escapeHtml = (text) =>
+    text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+export const sendContactEmail = async (name, email, message) => {
+    const { error: errorEnvioContacto } = await resend.emails.send({
+        from: 'onboarding@resend.dev',
+        to: contactEmail,
+        replyTo: email,
+        subject: `Nuevo mensaje de ${name} desde la web`,
+        html: `
+            <h2>Nuevo mensaje de contacto</h2>
+            <p><strong>Nombre:</strong> ${escapeHtml(name)}</p>
+            <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+            <p><strong>Mensaje:</strong></p>
+            <p style="white-space: pre-line;">${escapeHtml(message)}</p>
+        `,
+    });
+
+    return errorEnvioContacto;
+};
