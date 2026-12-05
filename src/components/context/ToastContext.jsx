@@ -21,7 +21,7 @@ export const ToastContextProvider = ({ children }) => {
         })
     }
 
-    useEffect(() => {
+    useEffect(() =>  {
         if(!toast) return;
 
         const timer = setTimeout(() => {
@@ -39,7 +39,8 @@ export const ToastContextProvider = ({ children }) => {
             }}>
                 {children}
                 {toast && (
-                    <div className={`fixed bottom-5 right-5 z-50 rounded-2xl px-5 py-3 shadow-lg ${toast.type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'}`}>{toast.message}</div>
+                    <div className={`fixed bottom-5 right-5 z-50 rounded-2xl px-5 py-3 shadow-lg ${toast.type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'}`}>
+                    {toast.message}</div>
                 )}
             </ToastContext.Provider>
         )

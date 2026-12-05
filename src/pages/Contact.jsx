@@ -1,18 +1,43 @@
 import { useForm } from "react-hook-form";
+import { useToast } from "../components/context/ToastContext";
 
 const DATOS = [
   {icon: "📧", title: "Email", content: "nereguisadosanchez@gmail.com", color: "#FF2D78"},
   {icon: "📱", title: "Whastapp", content: "+34 604141948", color: "#00C9B1"},
   {icon: "📍", title: "Ubicación", content: "Valencia, España", color: "#7C3AED" },
   
-]
+];
+
+const urlBackendVite = import.meta.env.VITE_BACKEND_URL; 
 
 export function Contact () {
 
-  const { register, handleSubmit, reset, formState: { errors},} = useForm({ defaultValues: { email: "", consent: false, name: "", message: ""}});
-  const onSubmit = (data) => {
-    console.log(data);
-  }
+  const { register, handleSubmit, reset, formState: { errors } } = useForm({
+    defaultValues: { name: "", email: "", message: "", consent: false },
+  });
+  
+  const { showToast } = useToast();
+
+  const onSubmit = async (data) => {
+    try {
+      const response = await fetch(`${urlBackendVite}/api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        return showToast(result.error, "error");
+      }
+
+      reset();
+      showToast(result.message, "success");
+    } catch (error) {
+      showToast("No se pudo enviar el mensaje. Inténtalo más tarde.", "error");
+    }
+  };
 
   return (
     <section className="px-6 py-24">
