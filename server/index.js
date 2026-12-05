@@ -8,7 +8,8 @@ import contact from "./routes/contact.routes.js";
 //const serverOn = require("./src/api/tiktokService");
 const frontedUrl = process.env.FRONTEND_URL;
 const app = express();
-const PORT = 3000;
+//dejamos que escuche el puerto que el servicio quiera o si no, el 3000
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(cors({

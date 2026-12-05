@@ -1,5 +1,7 @@
 import React from 'react'
 
+import FOTO from '../assets/nerea.jpeg';
+
 export function Home() {
   return (
     <>
@@ -30,24 +32,20 @@ export function Home() {
         {/* clientes, libros y experiencia */}
         <div className="flex gap-10">
           <div className="hero-stat flex flex-col items-center">
-            <span className="text-4xl gradient-text font-display font-black">500+</span>
+            <span className="text-4xl gradient-text font-display font-black">100+</span>
             <span className="text-sm font-medium mt-1">Clientes</span>
           </div>
           <div className="hero-stat flex flex-col items-center">
-            <span className="text-4xl gradient-text font-display font-black">3</span>
+            <span className="text-4xl gradient-text font-display font-black">1</span>
             <span className="text-sm font-medium mt-1">Libros</span>
-          </div>
-          <div className="hero-stat flex flex-col items-center">
-            <span className="text-4xl gradient-text font-display font-black">8 años</span>
-            <span className="text-sm font-medium mt-1">Experiencia</span>
           </div>
         </div>
         </div>
         {/* imagen del hero */}
           <div className="relative rounded-3xl overflow-hidden row-span-1" style={{ boxShadow: "20px 20px 0px #FFD60A, 40px 40px 0px rgba(255,45,120,0.2)" }}>
-            <img src="https://images.unsplash.com/photo-1563132337-f159f484226c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080"
+            <img src={FOTO}
              alt="Nerea Guisado, coach y emprendedora"
-             className="w-full object-cover" style={{ height: "540px", background: "#FFE0F0"}}/>
+             className="w-full object-cover" style={{ height: "700px", background: "#FFE0F0"}}/>
              <div className="absolute inset-0"  style={{ background: "linear-gradient(to top, rgba(26,10,46,0.4) 0%, transparent 50%)" }}/>
           </div>
       </div>
